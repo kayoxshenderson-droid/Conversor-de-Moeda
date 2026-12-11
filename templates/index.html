@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d18">
+
+    <title>CurrencyFlow — Intelligent Currency Exchange</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">C</div>
+            <span>Currency<span class="blue">Flow</span></span>
+        </a>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="#converter" class="nav-item">
+            <span>⇄</span> Conversor
+        </a>
+
+        <a href="#chart" class="nav-item">
+            <span>⌁</span> Mercado
+        </a>
+
+        <a href="#history" class="nav-item">
+            <span>◷</span> Histórico
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="online-status">
+                <span class="status-dot"></span>
+                Todos os sistemas operacionais
+            </div>
+
+            <p>CurrencyFlow v2.0</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">FINANCIAL INTELLIGENCE</p>
+                <h1>Visão geral</h1>
+                <p class="subtitle">
+                    Gerencie suas conversões e acompanhe o mercado cambial.
+                </p>
+            </div>
+
+            <div class="top-right">
+                <div class="live-badge">
+                    <span class="status-dot"></span>
+                    API conectada
+                </div>
+
+                <div class="avatar">CF</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="stats-grid" id="dashboard">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Moedas disponíveis</span>
+                    <span class="stat-icon">◎</span>
+                </div>
+
+                <h2 id="currency-count">--</h2>
+
+                <p>Disponíveis para conversão</p>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Conversões realizadas</span>
+                    <span class="stat-icon">⇄</span>
+                </div>
+
+                <h2 id="conversion-count">0</h2>
+
+                <p>Histórico armazenado</p>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Última cotação</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+
+                <h2 id="last-rate">--</h2>
+
+                <p id="last-pair">Aguardando consulta</p>
+            </article>
+
+        </section>
+
+
+        <!-- CONVERSOR -->
+
+        <section class="converter-layout" id="converter">
+
+            <article class="panel converter-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Conversor de moedas</h2>
+                        <p>Faça conversões com taxas de referência.</p>
+                    </div>
+
+                    <span class="heading-icon">⇄</span>
+                </div>
+
+
+                <label for="amount">Valor de origem</label>
+
+                <div class="currency-box">
+
+                    <input
+                        type="number"
+                        id="amount"
+                        min="0.01"
+                        max="1000000000"
+                        step="any"
+                        value="100"
+                        placeholder="Digite um valor"
+                    >
+
+                    <select id="base" aria-label="Moeda de origem"></select>
+
+                </div>
+
+
+                <div class="swap-area">
+                    <div class="swap-line"></div>
+
+                    <button
+                        id="swap-btn"
+                        class="swap-btn"
+                        title="Inverter moedas"
+                        aria-label="Inverter moedas"
+                    >
+                        ⇅
+                    </button>
+
+                    <div class="swap-line"></div>
+                </div>
+
+
+                <label for="target">Valor convertido</label>
+
+                <div class="currency-box result-box">
+
+                    <div id="result" class="result-value">0,00</div>
+
+                    <select id="target" aria-label="Moeda de destino"></select>
+
+                </div>
+
+
+                <button id="convert-btn" class="primary-btn">
+                    ⇄ Converter agora
+                </button>
+
+                <div id="message" class="message" role="status">
+                    <span class="status-dot"></span>
+                    Pronto para converter.
+                </div>
+
+                <div id="rate-info" class="rate-info">
+                    Os dados da conversão aparecerão aqui.
+                </div>
+
+            </article>
+
+
+            <!-- COTAÇÃO -->
+
+            <article class="panel info-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Detalhes do câmbio</h2>
+                        <p>Informações da última consulta.</p>
+                    </div>
+
+                    <span class="heading-icon">◈</span>
+                </div>
+
+
+                <div class="exchange-display">
+
+                    <div class="exchange-label">TAXA DE REFERÊNCIA</div>
+
+                    <h2 id="exchange-rate">--</h2>
+
+                    <p id="exchange-description">BRL → USD</p>
+
+                </div>
+
+
+                <div class="info-divider"></div>
+
+
+                <div class="info-row">
+                    <span>Data da cotação</span>
+                    <strong id="rate-date">--</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Fonte</span>
+                    <strong>Frankfurter API</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Banco de dados</span>
+                    <strong>SQLite</strong>
+                </div>
+
+
+                <div class="disclaimer">
+                    As taxas são referências cambiais. O valor final de
+                    uma transação pode variar conforme o banco, impostos
+                    e tarifas aplicáveis.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- GRÁFICO -->
+
+        <section class="panel chart-panel" id="chart">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Histórico cambial</h2>
+                    <p>Evolução da taxa de referência.</p>
+                </div>
+
+                <select id="chart-period" class="period-select">
+                    <option value="7">7 dias</option>
+                    <option value="30" selected>30 dias</option>
+                    <option value="90">90 dias</option>
+                </select>
+
+            </div>
+
+
+            <div class="chart-legend">
+                <span class="legend-dot"></span>
+                Cotação histórica
+            </div>
+
+
+            <div class="chart-container">
+                <canvas id="exchange-chart"></canvas>
+            </div>
+
+            <p id="chart-message" class="chart-message"></p>
+
+        </section>
+
+
+        <!-- HISTÓRICO -->
+
+        <section class="panel history-panel" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Histórico de conversões</h2>
+                    <p>Consulte suas últimas operações.</p>
+                </div>
+
+                <button id="export-btn" class="secondary-btn">
+                    ↓ Exportar CSV
+                </button>
+
+            </div>
+
+
+            <div class="history-toolbar">
+
+                <input
+                    type="search"
+                    id="history-search"
+                    placeholder="Pesquisar moeda..."
+                    aria-label="Pesquisar no histórico"
+                >
+
+                <button id="refresh-history" class="secondary-btn">
+                    Atualizar
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>DATA</th>
+                            <th>VALOR ENVIADO</th>
+                            <th>PAR DE MOEDAS</th>
+                            <th>COTAÇÃO</th>
+                            <th>RESULTADO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-table">
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Carregando histórico...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>© 2026 CurrencyFlow</span>
+            <span>Built with Python, Flask & JavaScript</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
