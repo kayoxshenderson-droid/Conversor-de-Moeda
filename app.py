@@ -1,5 +1,9 @@
 
+import os
+import time
+from collections import defaultdict
 from flask import Flask, render_template, request, jsonify
+
 from datetime import date, timedelta
 
 from config import (
@@ -18,7 +22,8 @@ from database import (
     initialize_database,
     save_conversion,
     get_conversions,
-    get_conversion_count
+    get_conversion_count,
+    clear_conversions
 )
 
 from services.converter import (
@@ -30,6 +35,37 @@ from services.converter import (
 app = Flask(__name__)
 
 initialize_database()
+
+
+# Rate limiting simples por IP (em memória)
+_rate_limits = defaultdict(list)
+RATE_LIMIT = 30       # requests
+RATE_WINDOW = 60      # segundos
+
+
+def check_rate_limit():
+    ip = request.remote_addr
+    now = time.time()
+
+    _rate_limits[ip] = [
+        t for t in _rate_limits[ip]
+        if now - t < RATE_WINDOW
+    ]
+
+    if len(_rate_limits[ip]) >= RATE_LIMIT:
+        return False
+
+    _rate_limits[ip].append(now)
+    return True
+
+
+@app.before_request
+def apply_rate_limit():
+    if request.path.startswith("/api/"):
+        if not check_rate_limit():
+            return error_response(
+                "Muitas requisições. Aguarde um momento.", 429
+            )
 
 
 def error_response(message, status=400):
@@ -168,6 +204,18 @@ def stats():
         return error_response("Erro ao carregar estatísticas.", 500)
 
 
+@app.route("/api/history/clear", methods=["DELETE"])
+def clear_history():
+
+    try:
+        clear_conversions()
+        return jsonify({"success": True, "message": "Histórico limpo."})
+
+    except Exception:
+        app.logger.exception("Erro ao limpar histórico")
+        return error_response("Erro ao limpar histórico.", 500)
+
+
 @app.errorhandler(404)
 def not_found(error):
     return error_response("Página ou recurso não encontrado.", 404)
@@ -182,5 +230,5 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5000,
-        debug=True
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1"
     )

@@ -1,6 +1,6 @@
 
+import time
 import requests
-from functools import lru_cache
 
 from config import API_URL, REQUEST_TIMEOUT
 
@@ -12,7 +12,7 @@ class CurrencyAPIError(Exception):
 session = requests.Session()
 
 session.headers.update({
-    "User-Agent": "CurrencyFlow/2.0",
+    "User-Agent": "ConversorDeMoeda/1.0",
     "Accept": "application/json"
 })
 
@@ -49,8 +49,19 @@ def request_api(endpoint, params=None):
         )
 
 
-@lru_cache(maxsize=1)
+_currencies_cache = None
+_currencies_cache_time = 0
+_CACHE_TTL = 3600
+
+
 def get_currencies():
+    global _currencies_cache, _currencies_cache_time
+
+    now = time.time()
+
+    if _currencies_cache and (now - _currencies_cache_time) < _CACHE_TTL:
+        return _currencies_cache
+
     data = request_api("currencies")
 
     currencies = {}
@@ -61,6 +72,9 @@ def get_currencies():
 
         if code and name:
             currencies[code] = name
+
+    _currencies_cache = currencies
+    _currencies_cache_time = now
 
     return currencies
 

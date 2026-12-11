@@ -36,6 +36,40 @@ const state = {
     chartController: null
 };
 
+const NOMES_MOEDAS = {
+    AUD: "Dólar Australiano",
+    BGN: "Lev Búlgaro",
+    BRL: "Real Brasileiro",
+    CAD: "Dólar Canadense",
+    CHF: "Franco Suíço",
+    CNY: "Yuan Chinês",
+    CZK: "Coroa Tcheca",
+    DKK: "Coroa Dinamarquesa",
+    EUR: "Euro",
+    GBP: "Libra Esterlina",
+    HKD: "Dólar de Hong Kong",
+    HUF: "Florim Húngaro",
+    IDR: "Rupia Indonésia",
+    ILS: "Novo Shekel Israelense",
+    INR: "Rupia Indiana",
+    ISK: "Coroa Islandesa",
+    JPY: "Iene Japonês",
+    KRW: "Won Sul-Coreano",
+    MXN: "Peso Mexicano",
+    MYR: "Ringgit Malaio",
+    NOK: "Coroa Norueguesa",
+    NZD: "Dólar Neozelandês",
+    PHP: "Peso Filipino",
+    PLN: "Zloty Polonês",
+    RON: "Leu Romeno",
+    SEK: "Coroa Sueca",
+    SGD: "Dólar de Singapura",
+    THB: "Baht Tailandês",
+    TRY: "Lira Turca",
+    USD: "Dólar Americano",
+    ZAR: "Rand Sul-Africano"
+};
+
 
 // FORMATAÇÃO
 
@@ -119,7 +153,7 @@ async function loadCurrencies() {
                 const option = document.createElement("option");
 
                 option.value = code;
-                option.textContent = `${code} — ${name}`;
+                option.textContent = `${code} — ${NOMES_MOEDAS[code] || name}`;
 
                 select.appendChild(option);
             });
@@ -278,7 +312,7 @@ async function loadHistory(search = "") {
             const values = [
                 date.toLocaleString("pt-BR"),
                 formatMoney(item.amount, item.base),
-                `${item.base} → ${item.target}`,
+                `${item.base} (${NOMES_MOEDAS[item.base] || item.base}) → ${item.target} (${NOMES_MOEDAS[item.target] || item.target})`,
                 formatNumber(item.rate),
                 formatMoney(item.result, item.target)
             ];
@@ -494,7 +528,7 @@ async function exportCSV() {
         const link = document.createElement("a");
 
         link.href = url;
-        link.download = "currencyflow-historico.csv";
+        link.download = "conversoes-historico.csv";
 
         document.body.appendChild(link);
         link.click();
@@ -550,6 +584,46 @@ elements.amount.addEventListener("keydown", event => {
 });
 
 
+// THEME TOGGLE
+
+const themeToggle = $("#theme-toggle");
+
+function applyTheme(theme) {
+    if (theme === "light") {
+        document.body.classList.add("light-theme");
+        themeToggle.textContent = "☾";
+    } else {
+        document.body.classList.remove("light-theme");
+        themeToggle.textContent = "☀";
+    }
+}
+
+applyTheme(localStorage.getItem("theme") || "dark");
+
+themeToggle.addEventListener("click", () => {
+    const isLight = document.body.classList.contains("light-theme");
+    const next = isLight ? "dark" : "light";
+    localStorage.setItem("theme", next);
+    applyTheme(next);
+});
+
+
+// LIMPAR HISTÓRICO
+
+$("#clear-history-btn").addEventListener("click", async () => {
+    if (!confirm("Tem certeza que deseja limpar todo o histórico?")) {
+        return;
+    }
+
+    try {
+        await apiFetch("/api/history/clear", { method: "DELETE" });
+        await Promise.all([loadHistory(), loadStats()]);
+    } catch (error) {
+        console.error("Erro ao limpar:", error);
+    }
+});
+
+
 // INICIALIZAÇÃO
 
 async function initialize() {
@@ -562,7 +636,7 @@ async function initialize() {
             loadChart()
         ]);
 
-        setMessage("CurrencyFlow iniciado com sucesso!");
+        setMessage("Pronto para converter!");
 
     } catch (error) {
         console.error("Inicialização:", error);

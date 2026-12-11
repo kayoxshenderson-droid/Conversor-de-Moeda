@@ -599,6 +599,40 @@ td:last-child {
     background: #203c59;
 }
 
+.danger-btn {
+    color: var(--red);
+}
+
+.danger-btn:hover {
+    background: #3b1a1a;
+}
+
+.heading-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* THEME TOGGLE */
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+}
+
+.theme-btn:hover {
+    background: var(--panel-hover);
+}
+
 /* FOOTER */
 
 footer {
@@ -690,6 +724,31 @@ footer {
     footer {
         flex-wrap: wrap;
     }
+}
+
+/* LIGHT THEME */
+
+body.light-theme {
+    --bg: #f0f4f8;
+    --sidebar: #e2e8f0;
+    --panel: #ffffff;
+    --panel-hover: #f1f5f9;
+    --input: #f8fafc;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+}
+
+body.light-theme .secondary-btn {
+    background: #e2e8f0;
+}
+
+body.light-theme .secondary-btn:hover {
+    background: #cbd5e1;
+}
+
+body.light-theme .danger-btn:hover {
+    background: #fee2e2;
 }
 
 @media(prefers-reduced-motion: reduce) {

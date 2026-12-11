@@ -7,7 +7,9 @@
 
     <meta name="theme-color" content="#080d18">
 
-    <title>CurrencyFlow — Intelligent Currency Exchange</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
+
+    <title>Conversor de Moeda</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,11 +30,11 @@
     <aside class="sidebar">
 
         <a href="#" class="brand">
-            <div class="brand-icon">C</div>
-            <span>Currency<span class="blue">Flow</span></span>
+            <div class="brand-icon">$</div>
+            <span>Conversor<span class="blue"> de Moeda</span></span>
         </a>
 
-        <div class="menu-label">WORKSPACE</div>
+        <div class="menu-label">MENU</div>
 
         <a href="#dashboard" class="nav-item active">
             <span>▦</span> Dashboard
@@ -56,7 +58,7 @@
                 Todos os sistemas operacionais
             </div>
 
-            <p>CurrencyFlow v2.0</p>
+            <p>Conversor de Moeda v1.0</p>
         </div>
 
     </aside>
@@ -67,7 +69,6 @@
         <header class="topbar">
 
             <div>
-                <p class="eyebrow">FINANCIAL INTELLIGENCE</p>
                 <h1>Visão geral</h1>
                 <p class="subtitle">
                     Gerencie suas conversões e acompanhe o mercado cambial.
@@ -77,10 +78,12 @@
             <div class="top-right">
                 <div class="live-badge">
                     <span class="status-dot"></span>
-                    API conectada
+                    API online
                 </div>
 
-                <div class="avatar">CF</div>
+                <button id="theme-toggle" class="theme-btn" title="Alternar tema">
+                    ☀
+                </button>
             </div>
 
         </header>
@@ -307,9 +310,15 @@
                     <p>Consulte suas últimas operações.</p>
                 </div>
 
-                <button id="export-btn" class="secondary-btn">
-                    ↓ Exportar CSV
-                </button>
+                <div class="heading-actions">
+                    <button id="clear-history-btn" class="secondary-btn danger-btn">
+                        ✕ Limpar
+                    </button>
+
+                    <button id="export-btn" class="secondary-btn">
+                        ↓ Exportar CSV
+                    </button>
+                </div>
 
             </div>
 
@@ -362,8 +371,8 @@
 
 
         <footer>
-            <span>© 2026 CurrencyFlow</span>
-            <span>Built with Python, Flask & JavaScript</span>
+            <span>Conversor de Moeda © 2026</span>
+            <span>Dados fornecidos pela Frankfurter API</span>
         </footer>
 
     </main>

@@ -93,3 +93,9 @@ def get_conversion_count():
         """).fetchone()
 
         return result["total"]
+
+
+def clear_conversions():
+
+    with connect() as conn:
+        conn.execute("DELETE FROM conversions")
